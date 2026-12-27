@@ -1,0 +1,14 @@
+bot.ton-domaine.fr {
+  handle /vnc/* {
+    basic_auth {
+      admin $2a$14$REMPLACE_PAR_HASH
+    }
+    reverse_proxy worker:6080
+  }
+  handle /webhook/* {
+    reverse_proxy api:3000
+  }
+  handle /health {
+    reverse_proxy api:3000
+  }
+}
